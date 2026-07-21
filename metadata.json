@@ -1,0 +1,6 @@
+{
+  "name": "Inter-Airport Stock & Request Management",
+  "description": "Moroccan airports mutual aid and inventory management system for technical maintenance teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
