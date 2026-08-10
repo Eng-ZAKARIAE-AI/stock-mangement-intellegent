@@ -387,21 +387,13 @@ export default function App() {
         ) : (
           <div className="space-y-6">
             
-            {/* Demo mode alert strip */}
-            {isDemo && activeTab === 'dashboard' && (
-              <div className="bg-amber-500/10 border border-amber-500/20 text-amber-800 rounded-xl p-4 flex items-center justify-between text-xs font-medium">
-                <div className="flex items-center space-x-2">
-                  <ShieldAlert className="h-5 w-5 text-amber-500 shrink-0" />
-                  <span>
-                    Vous naviguez en <strong>Mode Démo</strong> (les données sont persistées localement dans votre navigateur). Pour relier votre base SQL Supabase réelle, ouvrez l'onglet <strong>Intégration Supabase</strong>.
-                  </span>
-                </div>
-                <button
-                  onClick={() => setActiveTab('supabase')}
-                  className="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 px-3 py-1.5 rounded-lg font-bold transition-colors ml-4 shrink-0"
-                >
-                  Configurer Supabase
-                </button>
+            {/* Demo / Auth notice */}
+            {isDemo && (
+              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 flex items-center space-x-3 text-sm text-emerald-800">
+                <ShieldAlert className="h-5 w-5 shrink-0" />
+                <span>
+                  Mode Démo activé. Les actions sont simulées et les données sont réinitialisées à chaque rechargement.
+                </span>
               </div>
             )}
 
