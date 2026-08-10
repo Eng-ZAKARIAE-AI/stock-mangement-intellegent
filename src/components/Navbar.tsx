@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Plane,
   Database,
   Shield,
   ShieldAlert,
@@ -55,9 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16">
           {/* Logo / Brand */}
           <div className="flex items-center space-x-3">
-            <div className="bg-blue-600 text-white p-2 rounded-xl flex items-center justify-center shadow-sm">
-              <Plane className="h-5 w-5" />
-            </div>
+            <img src="assets/in-stock.png" alt="Logo" className="h-8 w-8 rounded-full object-cover" />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 font-sans">StockAero</h1>
               <p className="text-[10px] text-slate-400 font-sans tracking-widest uppercase font-semibold">Inter-Airport Maroc</p>
@@ -85,7 +82,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
               }`}
             >
-
+              <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
+              <span>Intégration Supabase</span>
             </button>
           </div>
 
