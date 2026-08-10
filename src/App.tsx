@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { TechnicianDashboard } from './components/TechnicianDashboard';
 import { ManagerDashboard } from './components/ManagerDashboard';
-import { SupabaseHelp } from './components/SupabaseHelp';
+//import { SupabaseHelp } from './components/SupabaseHelp';
 import { Login } from './components/Login';
 import { OAuthConsent } from './components/OAuthConsent';
 import { OAuthGrants } from './components/OAuthGrants';

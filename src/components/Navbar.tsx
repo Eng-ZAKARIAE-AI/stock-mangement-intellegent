@@ -85,8 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
               }`}
             >
-              <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
-              <span>Intégration Supabase</span>
+
             </button>
           </div>
 
