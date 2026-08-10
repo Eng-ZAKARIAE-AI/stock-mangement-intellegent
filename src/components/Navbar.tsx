@@ -74,17 +74,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <LayoutDashboard className={`h-4 w-4 ${activeTab === 'dashboard' ? 'text-blue-600' : 'text-slate-400'}`} />
               <span>Tableau de Bord</span>
             </button>
-            <button
-              onClick={() => setActiveTab('supabase')}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
-                activeTab === 'supabase'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
-              }`}
-            >
-              <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
-              <span>Intégration Supabase</span>
-            </button>
+{/*
+<button
+  onClick={() => setActiveTab('supabase')}
+  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
+    activeTab === 'supabase'
+      ? 'bg-blue-50 text-blue-700'
+      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+  }`}
+>
+  <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
+  <span>Intégration Supabase</span>
+</button>
+*/}
           </div>
 
           {/* Right side: Auth Mapper & State indicator */}

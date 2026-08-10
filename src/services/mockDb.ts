@@ -11,9 +11,9 @@ const INITIAL_SITES: Site[] = [
 
 const INITIAL_PROFILES: Profile[] = [
   { id: 'user-tech-ndr', nom_complet: 'Zakaria El Haddouchi', role: 'Technicien', site_id: 'site-ndr' },
-  { id: 'user-tech-oud', nom_complet: 'Mehdi Alami', role: 'Technicien', site_id: 'site-oud' },
-  { id: 'user-manager-cmn', nom_complet: 'Amine Benjelloun', role: 'Manager', site_id: 'site-cmn' },
-  { id: 'user-tech-rak', nom_complet: 'Sofia Laroui', role: 'Technicien', site_id: 'site-rak' }
+  { id: 'user-tech-oud', nom_complet: 'Hamza Benjelloun', role: 'Technicien', site_id: 'site-oud' },
+  { id: 'user-manager-cmn', nom_complet: 'Hicham Charmouh', role: 'Manager', site_id: 'site-cmn' },
+  { id: 'user-tech-rak', nom_complet: 'Ahmed Tazi', role: 'Technicien', site_id: 'site-rak' }
 ];
 
 const INITIAL_PIECES: Piece[] = [
@@ -88,7 +88,7 @@ const INITIAL_LOGS: TransfertLog[] = [
     site_demandeur_nom: 'Aéroport d\'Oujda-Angads',
     site_fournisseur_nom: 'Aéroport de Casablanca Mohammed V',
     statut_final: 'Reçu',
-    valide_par: 'Amine Benjelloun',
+    valide_par: 'Hicham Charmouh', // Manager at CMN
     created_at: new Date(Date.now() - 3600000 * 24).toISOString() // 24h ago
   }
 ];
