@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16">
           {/* Logo / Brand */}
           <div className="flex items-center space-x-3">
-            <img src="assets/in-stock.png" alt="Logo" className="h-8 w-8 rounded-full object-cover" />
+            <img src="/assets/in-stock.png" alt="Logo" className="h-8 w-8 rounded-full object-cover" />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 font-sans">StockAero</h1>
               <p className="text-[10px] text-slate-400 font-sans tracking-widest uppercase font-semibold">Inter-Airport Maroc</p>
