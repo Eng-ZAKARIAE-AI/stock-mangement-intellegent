@@ -467,7 +467,7 @@ export default function App() {
             <span>&bull; Système d'entraide de maintenance aéroportuaire</span>
           </div>
           <div>
-            Généré avec l'assistance de Google AI Studio Build &bull; 2026
+            Build By Zakariae El haddouchi @Sita Developer & IT expert  &bull; 2026
           </div>
         </div>
       </footer>
