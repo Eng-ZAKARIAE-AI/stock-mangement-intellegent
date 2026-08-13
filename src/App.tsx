@@ -10,9 +10,10 @@ import { OAuthDemoClient } from './components/OAuthDemoClient';
 import { DataService } from './services/db';
 import { MockDB } from './services/mockDb';
 import { Site, Profile, Piece, StockWithDetails, DemandeWithDetails, TransfertLog } from './types';
-import { ShieldAlert, AlertCircle, Info, RefreshCw } from 'lucide-react';
+import { ShieldAlert, AlertCircle, Info, RefreshCw, MessageSquare } from 'lucide-react';
 import { useAuthSession } from './hooks/useAuthSession';
 import { AppRoute, parseRoute, usePathnameListener, navigate } from './lib/path';
+import { FeedbackForm } from './components/FeedbackForm';
 
 export default function App() {
   // SPA route (OAuth consent / login / main app)
@@ -20,6 +21,9 @@ export default function App() {
 
   // Navigation tabs at global level
   const [activeTab, setActiveTab] = useState<'dashboard' | 'supabase'>('dashboard');
+  
+  // Feedback form state
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   // Database core state arrays
   const [sites, setSites] = useState<Site[]>([]);
@@ -474,11 +478,33 @@ export default function App() {
             <span className="font-bold text-slate-600">Inter-Airport Maroc MVP</span>
             <span>&bull; Système d'entraide de maintenance aéroportuaire</span>
           </div>
-          <div>
-            Généré avec l'assistance de Google AI Studio Build &bull; 2026
-          </div>
         </div>
       </footer>
+
+      {/* Floating Feedback Button */}
+      <button
+        onClick={() => setIsFeedbackOpen(true)}
+        className="fixed bottom-6 left-6 z-40 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center justify-center group"
+        title="Donner un avis"
+      >
+        <MessageSquare className="h-6 w-6" />
+        <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out font-medium text-sm">
+          Avis
+        </span>
+      </button>
+
+      {/* Feedback Modal */}
+      {isFeedbackOpen && (
+        <FeedbackForm 
+          onClose={() => setIsFeedbackOpen(false)}
+          onSuccess={() => {
+            setIsFeedbackOpen(false);
+            showNotification('Merci pour vos commentaires !', 'success');
+          }}
+          userName={currentProfile?.nom_complet}
+          userEmail={auth.user?.email}
+        />
+      )}
     </div>
   );
 }

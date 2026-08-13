@@ -440,5 +440,16 @@ export const MockDB = {
     profiles.splice(index, 1);
     setStorageItem(STORAGE_KEYS.PROFILES, profiles);
     return true;
+  },
+
+  submitFeedback: async (feedback: { nom: string; email: string; message: string; rating: number }): Promise<boolean> => {
+    const feedbacks = getStorageItem<any[]>('inter_airport_feedbacks', []);
+    feedbacks.push({
+      ...feedback,
+      id: `feedback-${Date.now()}`,
+      created_at: new Date().toISOString()
+    });
+    setStorageItem('inter_airport_feedbacks', feedbacks);
+    return true;
   }
 };

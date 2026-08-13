@@ -71,3 +71,13 @@ export interface TransfertLog {
   valide_par: string; // Name or ID of the manager who validated
   created_at: string;
 }
+
+export interface Feedback {
+  id?: string;
+  nom: string;
+  email: string;
+  message: string;
+  rating: number;
+  created_at?: string;
+}
+

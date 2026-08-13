@@ -115,3 +115,16 @@ CREATE POLICY "Permettre tout accès public aux transfert_logs" ON public.transf
 -- Activer le flux Realtime pour les demandes et les stocks
 ALTER PUBLICATION supabase_realtime ADD TABLE public.demandes;
 ALTER PUBLICATION supabase_realtime ADD TABLE public.stocks;
+
+-- 7. Table des feedbacks
+CREATE TABLE IF NOT EXISTS public.feedbacks (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nom TEXT,
+    email TEXT,
+    message TEXT NOT NULL,
+    rating INTEGER CHECK (rating >= 1 AND rating <= 5),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.feedbacks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Permettre tout accès public aux feedbacks" ON public.feedbacks FOR ALL USING (true) WITH CHECK (true);

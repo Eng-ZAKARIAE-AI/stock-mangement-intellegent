@@ -560,5 +560,27 @@ export const DataService = {
     return () => {
       supabase.removeChannel(channel);
     };
+  },
+
+  submitFeedback: async (feedback: { nom: string; email: string; message: string; rating: number }): Promise<boolean> => {
+    if (DataService.isDemoMode()) {
+      return MockDB.submitFeedback(feedback);
+    }
+
+    const supabase = getSupabase()!;
+    const { error } = await supabase
+      .from('feedbacks')
+      .insert({
+        nom: feedback.nom,
+        email: feedback.email,
+        message: feedback.message,
+        rating: feedback.rating
+      });
+
+    if (error) {
+      console.error('Error submitting feedback:', error);
+      return false;
+    }
+    return true;
   }
 };
