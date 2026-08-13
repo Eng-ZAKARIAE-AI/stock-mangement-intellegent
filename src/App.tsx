@@ -13,6 +13,7 @@ import { Site, Profile, Piece, StockWithDetails, DemandeWithDetails, TransfertLo
 import { ShieldAlert, AlertCircle, Info, RefreshCw } from 'lucide-react';
 import { useAuthSession } from './hooks/useAuthSession';
 import { AppRoute, parseRoute, usePathnameListener, navigate } from './lib/path';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   // SPA route (OAuth consent / login / main app)
@@ -471,6 +472,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
