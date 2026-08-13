@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Plane,
   Database,
   Shield,
   ShieldAlert,
@@ -13,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Profile, Site } from '../types';
+import inStockLogo from '../assets/in-stock.png';
 
 interface NavbarProps {
   profiles: Profile[];
@@ -55,7 +55,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16">
           {/* Logo / Brand */}
           <div className="flex items-center space-x-3">
-            <img src="assets/Logo.jpg" alt="Logo" className="h-8 w-8 rounded-full object-cover" />
+            <div className="bg-blue-600 text-white p-2 rounded-xl flex items-center justify-center shadow-sm">
+              <Plane className="h-5 w-5" />
+            </div>
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 font-sans">Inter-Airport Maroc</h1>
               <p className="text-[10px] text-slate-400 font-sans tracking-widest uppercase font-semibold">Stock & Request Management</p>
@@ -75,17 +77,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <LayoutDashboard className={`h-4 w-4 ${activeTab === 'dashboard' ? 'text-blue-600' : 'text-slate-400'}`} />
               <span>Tableau de Bord</span>
             </button>
-            <button
-              onClick={() => setActiveTab('supabase')}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
-                activeTab === 'supabase'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
-              }`}
-            >
-              <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
-              <span>Intégration Supabase</span>
-            </button>
+{/*
+<button
+  onClick={() => setActiveTab('supabase')}
+  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
+    activeTab === 'supabase'
+      ? 'bg-blue-50 text-blue-700'
+      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+  }`}
+>
+  <Database className={`h-4 w-4 ${activeTab === 'supabase' ? 'text-blue-600' : 'text-slate-400'}`} />
+  <span>Intégration Supabase</span>
+</button>
+*/}
           </div>
 
           {/* Right side: Auth Mapper & State indicator */}

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { TechnicianDashboard } from './components/TechnicianDashboard';
 import { ManagerDashboard } from './components/ManagerDashboard';
-import { SupabaseHelp } from './components/SupabaseHelp';
+//import { SupabaseHelp } from './components/SupabaseHelp';
 import { Login } from './components/Login';
 import { OAuthConsent } from './components/OAuthConsent';
 import { OAuthGrants } from './components/OAuthGrants';
@@ -14,6 +14,7 @@ import { ShieldAlert, AlertCircle, Info, RefreshCw, MessageSquare } from 'lucide
 import { useAuthSession } from './hooks/useAuthSession';
 import { AppRoute, parseRoute, usePathnameListener, navigate } from './lib/path';
 import { FeedbackForm } from './components/FeedbackForm';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   // SPA route (OAuth consent / login / main app)
@@ -391,21 +392,13 @@ export default function App() {
         ) : (
           <div className="space-y-6">
             
-            {/* Demo mode alert strip */}
-            {isDemo && activeTab === 'dashboard' && (
-              <div className="bg-amber-500/10 border border-amber-500/20 text-amber-800 rounded-xl p-4 flex items-center justify-between text-xs font-medium">
-                <div className="flex items-center space-x-2">
-                  <ShieldAlert className="h-5 w-5 text-amber-500 shrink-0" />
-                  <span>
-                    Vous naviguez en <strong>Mode Démo</strong> (les données sont persistées localement dans votre navigateur). Pour relier votre base SQL Supabase réelle, ouvrez l'onglet <strong>Intégration Supabase</strong>.
-                  </span>
-                </div>
-                <button
-                  onClick={() => setActiveTab('supabase')}
-                  className="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 px-3 py-1.5 rounded-lg font-bold transition-colors ml-4 shrink-0"
-                >
-                  Configurer Supabase
-                </button>
+            {/* Demo / Auth notice */}
+            {isDemo && (
+              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 flex items-center space-x-3 text-sm text-emerald-800">
+                <ShieldAlert className="h-5 w-5 shrink-0" />
+                <span>
+                  Mode Démo activé. Les actions sont simulées et les données sont réinitialisées à chaque rechargement.
+                </span>
               </div>
             )}
 
@@ -478,6 +471,9 @@ export default function App() {
             <span className="font-bold text-slate-600">Inter-Airport Maroc MVP</span>
             <span>&bull; Système d'entraide de maintenance aéroportuaire</span>
           </div>
+          <div>
+            Build By Zakariae El haddouchi @Sita Developer & IT expert  &bull; 2026
+          </div>
         </div>
       </footer>
 
@@ -505,6 +501,7 @@ export default function App() {
           userEmail={auth.user?.email}
         />
       )}
+      <Analytics />
     </div>
   );
 }

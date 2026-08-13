@@ -11,9 +11,9 @@ const INITIAL_SITES: Site[] = [
 
 const INITIAL_PROFILES: Profile[] = [
   { id: 'user-tech-ndr', nom_complet: 'Zakaria El Haddouchi', role: 'Technicien', site_id: 'site-ndr' },
-  { id: 'user-tech-oud', nom_complet: 'Mehdi Alami', role: 'Technicien', site_id: 'site-oud' },
-  { id: 'user-manager-cmn', nom_complet: 'Amine Benjelloun', role: 'Manager', site_id: 'site-cmn' },
-  { id: 'user-tech-rak', nom_complet: 'Sofia Laroui', role: 'Technicien', site_id: 'site-rak' }
+  { id: 'user-tech-oud', nom_complet: 'Hamza Benjelloun', role: 'Technicien', site_id: 'site-oud' },
+  { id: 'user-manager-cmn', nom_complet: 'Hicham Charmouh', role: 'Manager', site_id: 'site-cmn' },
+  { id: 'user-tech-rak', nom_complet: 'Ahmed Tazi', role: 'Technicien', site_id: 'site-rak' }
 ];
 
 const INITIAL_PIECES: Piece[] = [
@@ -22,9 +22,17 @@ const INITIAL_PIECES: Piece[] = [
   { id: 'piece-3', nom_piece: 'Câble Réseau RJ45 Cat6 SSTP 15m', description: 'Câble Ethernet blindé de catégorie 6 pour connexions réseau haut débit sans interférences.', code_barre: 'RJ45-CAT6-15M' },
   { id: 'piece-4', nom_piece: 'Alimentation Redondante HP ProLiant 500W', description: 'Module d\'alimentation à chaud pour serveurs HP ProLiant DL360/DL380 Gen10.', code_barre: 'HP-PWR-500W' },
   { id: 'piece-5', nom_piece: 'Module SFP+ 10Gb Transceiver Single Mode', description: 'Module émetteur-récepteur à fibre optique 10G LC mono-mode 10km.', code_barre: 'SFP-10G-SM-10K' },
-  { id: 'piece-6', nom_piece: 'Switch Netgear ProSafe 24 ports PoE+', description: 'Switch administrable de niveau 2 avec budget de puissance PoE+ de 190W.', code_barre: 'NETGEAR-24P-POE' }
+  { id: 'piece-6', nom_piece: 'Switch Netgear ProSafe 24 ports PoE+', description: 'Switch administrable de niveau 2 avec budget de puissance PoE+ de 190W.', code_barre: 'NETGEAR-24P-POE' },
+  { id: 'piece-7', nom_piece: 'Imprimante ATB (Automated Ticket & Boarding Pass)', description: 'Imprimante thermique pour cartes d\'embarquement et billets d\'avion.', code_barre: 'ATB-PRINTER-01' },
+  { id: 'piece-8', nom_piece: 'Imprimante BTB (Baggage Tag Boarding)', description: 'Imprimante thermique dédiée à l\'impression des étiquettes de bagages.', code_barre: 'BTB-PRINTER-01' },
+  { id: 'piece-9', nom_piece: 'Lecteur Swipe Passeport', description: 'Lecteur MSR/MRZ pour la lecture des bandes magnétiques et zones optiques des passeports.', code_barre: 'SWIPE-PASSPORT-01' },
+  { id: 'piece-10', nom_piece: 'Unité Centrale PC', description: 'PC poste de travail pour l\'enregistrement et le contrôle d\'embarquement.', code_barre: 'PC-DESKTOP-01' },
+  { id: 'piece-11', nom_piece: 'Écran de Contrôle', description: 'Moniteur d\'affichage haute résolution pour poste de travail enregistrement/embarquement.', code_barre: 'SCREEN-MONITOR-01' },
+  { id: 'piece-12', nom_piece: 'Scanner BGR (Boarding Gate Reader)', description: 'Lecteur automatique de cartes d\'embarquement et QR codes aux portes d\'embarquement.', code_barre: 'BGR-SCANNER-01' },
+  { id: 'piece-13', nom_piece: 'Imprimante OKAI', description: 'Imprimante réseau/reçu dédiée aux comptoirs d\'enregistrement et d\'embarquement OKAI.', code_barre: 'OKAI-PRINTER-01' },
+  { id: 'piece-14', nom_piece: 'Terminal Portable HHT pour BRS', description: 'Terminal portable (Handheld Terminal) de scannage bagages relié au Baggage Reconciliation System.', code_barre: 'HHT-BRS-01' },
+  { id: 'piece-15', nom_piece: 'Terminal Portable HHT pour Egate', description: 'Terminal portable pour la gestion, la maintenance ou le contrôle secours des portes automatiques Egate.', code_barre: 'HHT-EGATE-01' }
 ];
-
 // Seed initial stock quantities for each site & piece
 const INITIAL_STOCKS: Stock[] = [];
 let stockIdCounter = 1;
@@ -88,7 +96,7 @@ const INITIAL_LOGS: TransfertLog[] = [
     site_demandeur_nom: 'Aéroport d\'Oujda-Angads',
     site_fournisseur_nom: 'Aéroport de Casablanca Mohammed V',
     statut_final: 'Reçu',
-    valide_par: 'Amine Benjelloun',
+    valide_par: 'Hicham Charmouh', // Manager at CMN
     created_at: new Date(Date.now() - 3600000 * 24).toISOString() // 24h ago
   }
 ];
@@ -103,6 +111,19 @@ const STORAGE_KEYS = {
   LOGS: 'inter_airport_logs',
   CURRENT_USER_ID: 'inter_airport_current_user_id'
 };
+
+const STORAGE_VERSION_KEY = 'inter_airport_db_version';
+const CURRENT_DB_VERSION = 2;
+
+function resetStorageIfVersionMismatch(): void {
+  const storedVersion = localStorage.getItem(STORAGE_VERSION_KEY);
+  if (storedVersion !== String(CURRENT_DB_VERSION)) {
+    Object.values(STORAGE_KEYS).forEach(key => localStorage.removeItem(key));
+    localStorage.setItem(STORAGE_VERSION_KEY, String(CURRENT_DB_VERSION));
+  }
+}
+
+resetStorageIfVersionMismatch();
 
 function getStorageItem<T>(key: string, defaultValue: T): T {
   const data = localStorage.getItem(key);
