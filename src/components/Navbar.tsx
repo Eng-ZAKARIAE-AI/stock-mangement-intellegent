@@ -10,6 +10,7 @@ import {
   LogOut,
   KeyRound,
   ShieldCheck,
+  Plane,
 } from 'lucide-react';
 import { Profile, Site } from '../types';
 import inStockLogo from '../assets/in-stock.png';
